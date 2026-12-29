@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#f8cdda,#fbd786);
+}
+
+.box{
+background:white;
+width:90%;
+max-width:420px;
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+font-size:28px;
+}
+
+button{
+width:90%;
+padding:14px;
+margin:8px;
+border:none;
+border-radius:20px;
+background:#333;
+color:white;
+font-size:17px;
+cursor:pointer;
+}
+
+button:hover{
+opacity:.8;
+}
+
+#no{
+position:absolute;
+background:#aaa;
+}
+
+select{
+width:90%;
+padding:12px;
+margin:10px;
+border-radius:15px;
+font-size:16px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="box">
+
+<h1>Привет 😊</h1>
+
+<p id="text">
+Я хотел сделать для тебя маленький сюрприз.<br><br>
+Хочу задать тебе пару вопросов и узнать, как тебе было бы комфортнее провести время.
+</p>
+
+<div id="buttons">
+<button onclick="start()">Хорошо</button>
+</div>
+
+</div>
+
+
+<script>
+
+let placeChoice="";
+let dayChoice="";
+let timeChoice="";
+
+
+const TOKEN = "9179151355:AAFBo-aUuTjFqEwWV25X3GLj0Lb5YXx1T-c";
+const CHAT_ID = "9242929228";
+
+
+function start(){
+
+text.innerHTML="Я хотел бы пригласить тебя на свидание 😊<br><br>Ты согласна?";
+
+buttons.innerHTML=`
+<button onclick="places()">Да, давай 😊</button>
+<button id="no" onmouseover="moveNo()">Нет</button>
+`;
+
+}
+
+
+function moveNo(){
+
+let no=document.getElementById("no");
+
+no.style.left=Math.random()*80+"vw";
+no.style.top=Math.random()*80+"vh";
+
+}
+
+
+function places(){
+
+text.innerHTML="Где тебе было бы приятнее встретиться?";
+
+buttons.innerHTML=`
+
+<button onclick="setPlace('Возле 7Я')">Возле 7Я</button>
+
+<button onclick="setPlace('Возле площадь')">Возле площадь</button>
+
+<button onclick="setPlace('Возле Ник')">Возле Ник</button>
+
+<button onclick="setPlace('Свой вариант')">Свой вариант</button>
+
+`;
+
+}
+
+
+function setPlace(p){
+
+placeChoice=p;
+
+text.innerHTML="Выбери день";
+
+buttons.innerHTML=`
+
+<select id="day">
+<option>Пятница</option>
+<option>Суббота</option>
+<option>Воскресенье</option>
+</select>
+
+<button onclick="setDay()">Дальше</button>
+
+`;
+
+}
+
+
+function setDay(){
+
+dayChoice=document.getElementById("day").value;
+
+text.innerHTML="Выбери время";
+
+buttons.innerHTML=`
+
+<select id="time">
+<option>18:00</option>
+<option>19:00</option>
+<option>20:00</option>
+<option>21:00</option>
+<option>22:00</option>
+</select>
+
+<button onclick="finish()">Готово</button>
+
+`;
+
+}
+
+
+function finish(){
+
+timeChoice=document.getElementById("time").value;
+
+
+let message =
+"Новое приглашение\n\n"+
+"Место: "+placeChoice+"\n"+
+"День: "+dayChoice+"\n"+
+"Время: "+timeChoice;
+
+
+fetch("https://api.telegram.org/bot"+TOKEN+"/sendMessage",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+chat_id:CHAT_ID,
+
+text:message
+
+})
+
+});
+
+
+text.innerHTML=
+"Спасибо 😊<br><br>Тогда договорились. Буду ждать нашей встречи.";
+
+buttons.innerHTML="";
+
+}
+
+</script>
+
+</body>
+</html>
